@@ -4,7 +4,9 @@ Ici la documentation de l'utilisation et du développement sur le serveur react.
 
 Pour s'abonner aux évenements en émission et réception du controller, il faut importer l'instance { controller } et ensuite utiliser le design pattern ci-dessous :
 
-```import { useEffect, useRef } from 'react';
+```js
+
+import { useEffect, useRef } from 'react';
 import { controller } from '../../Controller/index.js';
 
 const StandardComponent = () => {
