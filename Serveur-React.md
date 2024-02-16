@@ -2,29 +2,39 @@ Ici la documentation de l'utilisation et du développement sur le serveur react.
 
 ## Abonnement à un évenement :
 
-Pour s'abonner à un evenement de la connexion socket vous devrez suivre le code ci-après
+Pour s'abonner aux évenements en émission et réception du controller, il faut importer l'instance { controller } et ensuite utiliser le design pattern ci-dessous :
 
-```import SubscribeToEvent from "../../components/SubscribeToEvent";
+```import { useEffect, useRef } from 'react';
+import { controller } from '../../Controller/index.js';
 
-function SubscriptionFoo() {
-  const [fooEvents, setFooEvents] = useState([]);
+const StandardComponent = () => {
+    const nomDInstance = 'StandardComponent'; // Nom d'instance du composant
 
-  // This is a trick to keep the same function reference
-  const onFooEventRef = useRef((event) => {
-    setFooEvents((fooEvents) => [...fooEvents, event]);
-  });
+    // Initialisation de la référence avec un objet contenant le nom d'instance
+    // et la fonction de traitement des messages.
+    // Peux contenir d'autres propriétés utiles pour le composant. (fonctions, variables, etc.)
+    const {current} = useRef({
+        nomDInstance,
+        traitementMessage: (msg) => {
+            console.log('Traitement message NoyauAccueil:', msg);
+        }
+    });
 
-  useEffect(() => {
-    // Subscribe to the event
-    const unsub = SubscribeToEvent("foo", onFooEventRef.current);
+    useEffect(() => {
+        // S'abonner avec la référence actuelle du composant
+        controller.subscribe(current, ['test_send'], ['test_receive']);
 
-    return () => {
-      // Clean up the subscription to avoid memory leaks
-      unsub();
-    };
-  }, []);
+        // Fonction de nettoyage pour se désabonner lors du démontage du composant
+        return () => {
+            controller.unsubscribe(current, ['test_send'], ['test_receive']);
+        };
+    });
 
-  return (
-    <></>
-  )
-}```
+    return (
+        <div>
+            <h1>StandardComponent</h1>
+        </div>
+    );
+};
+
+export default StandardComponent;```
