@@ -41,3 +41,15 @@ const StandardComponent = () => {
 
 export default StandardComponent;
 ```
+
+## Création d'un composant externe
+
+C'est juste un test
+
+### Titre de la sous section
+
+Pour voir si ca marche
+
+#### Et d'un sous niveau
+
+Pour voir si ca marche aussi
