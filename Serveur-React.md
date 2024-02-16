@@ -1,6 +1,6 @@
 Ici la documentation de l'utilisation et du développement sur le serveur react.
 
-## Abonnement à un évenement :
+## Création d'un composant standard
 
 Pour s'abonner aux évenements en émission et réception du controller, il faut importer l'instance { controller } et ensuite utiliser le design pattern ci-dessous :
 
