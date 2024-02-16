@@ -39,8 +39,5 @@ const StandardComponent = () => {
     );
 };
 
-export default StandardComponent;```
-
-### test
-
-#### test2
+export default StandardComponent;
+```
