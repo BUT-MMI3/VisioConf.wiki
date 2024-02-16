@@ -4,7 +4,7 @@ Ici la documentation de l'utilisation et du développement sur le serveur react.
 
 Pour s'abonner à un evenement de la connexion socket vous devrez suivre le code ci-après
 
-`import SubscribeToEvent from "../../components/SubscribeToEvent";
+```import SubscribeToEvent from "../../components/SubscribeToEvent";
 
 function SubscriptionFoo() {
   const [fooEvents, setFooEvents] = useState([]);
@@ -27,4 +27,4 @@ function SubscriptionFoo() {
   return (
     <></>
   )
-}`
+}```
