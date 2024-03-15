@@ -30,7 +30,7 @@ const StandardComponent = () => {
         return () => {
             controller.unsubscribe(current, ['test_send'], ['test_receive']);
         };
-    }, []); // Le tableau vide est primordial pour garantir un rendu fonctionnel du composant
+    }, [current]); // La dépendance `current` est primordiale pour garantir un rendu fonctionnel du composant
 
     return (
         <div>
