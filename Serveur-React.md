@@ -6,11 +6,15 @@ Pour s'abonner aux évenements en émission et réception du controller, il faut
 
 ```js
 
-import { useEffect, useRef } from 'react';
-import { controller } from '../../Controller/index.js';
+import {useEffect, useRef} from 'react';
+import {appInstance} from "../../../controller/index.js";
 
 const StandardComponent = () => {
-    const nomDInstance = 'StandardComponent'; // Nom d'instance du composant
+    const instanceName = 'StandardComponent'; // Nom d'instance du composant
+    const verbose = true;
+
+    // CALL CONTROLLER
+    const [controller] = useState(appInstance.getController());
 
     // Initialisation de la référence avec un objet contenant le nom d'instance
     // et la fonction de traitement des messages.
@@ -30,7 +34,7 @@ const StandardComponent = () => {
         return () => {
             controller.unsubscribe(current, ['test_send'], ['test_receive']);
         };
-    }, [current]); // La dépendance `current` est primordiale pour garantir un rendu fonctionnel du composant
+    }, [current, controller]); // Dépendances requises pour le fonctionnement
 
     return (
         <div>
